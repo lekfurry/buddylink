@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 50% 98%;
+  --foreground: 215 25% 27%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 210 100% 50%;
+  --radius: 0.25rem;
+  --font-sans: 'Nunito', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 50%, #e1f5fe 100%);
+    background-attachment: fixed;
+  }
+}
+
+.messenger-header {
+  height: 45px;
+  background: linear-gradient(to bottom, #4fc3f7, #0288d1);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.messenger-container {
+  display: flex;
+  height: calc(100vh - 45px);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.messenger-sidebar {
+  width: 280px;
+  background: linear-gradient(to right, rgba(225, 245, 254, 0.8), rgba(225, 245, 254, 0.5));
+  border-right: 1px solid rgba(180, 208, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.messenger-chat-area {
+  flex: 1;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, rgba(240, 240, 240, 0.5) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.messenger-bubble {
+  padding: 10px 15px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  max-width: 85%;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.messenger-bubble::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+.messenger-bubble-sent,
+.messenger-bubble-received {
+  background: linear-gradient(to bottom, #ffffff, #f5f5f5);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  align-self: flex-start;
+  color: #333;
+}
+
+.chat-message-header {
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.messenger-contact {
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(180, 208, 255, 0.5);
+}
+
+.messenger-contact:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.messenger-contact.active {
+  background: #ffffff;
+}
+
+.messenger-input-area {
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* ===== BUDDYLINK WINDOWS 7 THEME ===== */
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #dfe9f7;
+}
+
+header {
+  background: linear-gradient(to bottom, #5aa2ff, #2f6fdb, #1e4fa3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+button {
+  background: linear-gradient(#6fb3ff, #2f6fdb);
+  border: 1px solid #1e4fa3;
+  border-radius: 6px;
+}
+
+input {
+  border-radius: 6px;
+  border: 1px solid #9fb6e9;
+}
